@@ -45,6 +45,8 @@ do
   if [[ $GUESS -eq $SECRET_NUMBER ]]
   then
     echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUMBER. Nice job!"
+    # insert game result
+    INSERT_GAME_RESULT=$($PSQL "INSERT INTO games(user_id, number_of_guesses) VALUES($USER_ID, $GUESS_COUNT)")
     break
   elif [[ $GUESS -gt $SECRET_NUMBER ]]
   then
