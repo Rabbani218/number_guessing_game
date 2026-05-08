@@ -33,6 +33,13 @@ echo "Guess the secret number between 1 and 1000:"
 while true
 do
   read GUESS
+
+  if [[ ! $GUESS =~ ^[0-9]+$ ]]
+  then
+    echo "That is not an integer, guess again:"
+    continue
+  fi
+
   (( GUESS_COUNT++ ))
 
   if [[ $GUESS -eq $SECRET_NUMBER ]]
